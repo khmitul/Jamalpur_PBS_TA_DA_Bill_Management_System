@@ -4,7 +4,9 @@ on:
   push:
     branches: [ "main", "master" ]
   workflow_dispatch:
-
+permissions:
+  contents: write
+  
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -39,3 +41,12 @@ jobs:
         with:
          name: jamalpur-pbs-tada-apk
          path: BREB_TADA_Android/app/build/outputs/apk/release/app-release.apk
+      
+      - name: Publish to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.0.${{ github.run_number }}
+          name: Jamalpur PBS TA/DA v2.0 (Build ${{ github.run_number }})
+          files: BREB_TADA_Android/app/build/outputs/apk/release/app-release.apk
+          generate_release_notes: true
+          
