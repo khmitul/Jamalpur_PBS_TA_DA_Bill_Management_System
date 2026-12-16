@@ -19,7 +19,15 @@ jobs:
       - name: Unzip project
         run: |
           rm -rf Jamalpur_PBS_TADA_App
-          unzip -o Jamalpur_PBS_TADA_App.zip
+          if [ -f "Jamalpur_PBS_TADA_App.zip" ]; then
+            unzip -o Jamalpur_PBS_TADA_App.zip
+          elif [ -f "Jamalpur_PBS_TADA_App_Kalpurush.zip" ]; then
+            unzip -o Jamalpur_PBS_TADA_App_Kalpurush.zip
+          elif [ -f "Jamalpur_PBS_TADA_App_NotoSans.zip" ]; then
+            unzip -o Jamalpur_PBS_TADA_App_NotoSans.zip
+          else
+            echo "Zip file not found!" && exit 1
+          fi
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
