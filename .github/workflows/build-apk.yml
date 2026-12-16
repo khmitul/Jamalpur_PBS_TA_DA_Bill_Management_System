@@ -18,8 +18,8 @@ jobs:
 
       - name: Unzip project
         run: |
-          rm -rf BREB_TADA_Android
-          unzip -o BREB_TADA_Android_App.zip
+          rm -rf Jamalpur_PBS_TADA_App
+          unzip -o Jamalpur_PBS_TADA_App.zip
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -38,11 +38,11 @@ jobs:
           gradle-version: '8.7'
 
       - name: Build Release APK
-        working-directory: BREB_TADA_Android
+        working-directory: Jamalpur_PBS_TADA_App
         run: gradle assembleRelease
 
       - name: Prepare Release APK
-        run: cp BREB_TADA_Android/app/build/outputs/apk/release/app-release.apk "Jamalpur_PBS_TADA_v2.${{ github.run_number }}.apk"
+        run: cp Jamalpur_PBS_TADA_App/app/build/outputs/apk/release/app-release.apk "Jamalpur_PBS_TADA_v2.${{ github.run_number }}.apk"
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
